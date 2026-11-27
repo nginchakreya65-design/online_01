@@ -38,7 +38,7 @@ public class CategoryServisempl implements CategoryService {
     public CategoryRespone getById(Integer id) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                        "Category not found with id: " + id));
+                        "Category not found with id: " ));
         return toResponse(category);
     }
 

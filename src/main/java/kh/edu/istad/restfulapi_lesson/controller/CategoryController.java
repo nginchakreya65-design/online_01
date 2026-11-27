@@ -17,6 +17,7 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public CategoryRespone create(@RequestBody CategoryRequest request) {
         return categoryService.create(request);
     }
