@@ -1,9 +1,14 @@
 package kh.edu.istad.restfulapi_lesson.dto;
 
-import java.util.UUID;
+import lombok.Builder;
 
+import java.util.UUID;
+@Builder
 public record UserRespone(
         UUID id,
-        String fullname
+        String fullname,
+        Boolean isActive
 ) {
+
+
 }

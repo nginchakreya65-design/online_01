@@ -4,6 +4,7 @@ package kh.edu.istad.restfulapi_lesson.controller;
 import kh.edu.istad.restfulapi_lesson.dto.UserCreateRequest;
 import kh.edu.istad.restfulapi_lesson.dto.UserRespone;
 
+import kh.edu.istad.restfulapi_lesson.model.User;
 import kh.edu.istad.restfulapi_lesson.repository.UserRepository;
 import kh.edu.istad.restfulapi_lesson.service.UserService;
 
@@ -40,5 +41,9 @@ public class UserController {
 
 
 
+    }
+    @GetMapping("/{id}")
+    public UserRespone getById(@PathVariable UUID id){
+        return userService.getById(id);
     }
 }

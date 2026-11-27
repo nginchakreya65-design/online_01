@@ -5,6 +5,4 @@ public record UserCreateRequest(
         String password,
         String fullname
 ) {
-
-
 }
