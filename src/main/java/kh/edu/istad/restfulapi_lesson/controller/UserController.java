@@ -4,6 +4,7 @@ package kh.edu.istad.restfulapi_lesson.controller;
 import kh.edu.istad.restfulapi_lesson.dto.UserCreateRequest;
 import kh.edu.istad.restfulapi_lesson.dto.UserRespone;
 
+import kh.edu.istad.restfulapi_lesson.dto.UserUpdateRequest;
 import kh.edu.istad.restfulapi_lesson.model.User;
 import kh.edu.istad.restfulapi_lesson.repository.UserRepository;
 import kh.edu.istad.restfulapi_lesson.service.UserService;
@@ -20,9 +21,17 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
+    @PatchMapping("/{id}")
+    public UserRespone updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest userUpdateRequest
+            ){
+        return userService.updateById(id, userUpdateRequest);
+    }
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
+
 
     public void deleteById(@PathVariable UUID id){
         userService.deleteById(id);

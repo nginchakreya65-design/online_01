@@ -2,6 +2,8 @@ package kh.edu.istad.restfulapi_lesson.service.impl;
 
 import kh.edu.istad.restfulapi_lesson.dto.UserCreateRequest;
 import kh.edu.istad.restfulapi_lesson.dto.UserRespone;
+import kh.edu.istad.restfulapi_lesson.dto.UserUpdateRequest;
+import kh.edu.istad.restfulapi_lesson.mapper.UserMapper;
 import kh.edu.istad.restfulapi_lesson.model.User;
 import kh.edu.istad.restfulapi_lesson.service.UserService;
 import lombok.Getter;
@@ -25,36 +27,41 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
     @Override
     public void deleteById(UUID id) {
+User user = userRepository.findById(id)
+        .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "User Not Found"));
+userRepository.delete(user);
+    }
+@Override
+public UserRespone updateById(UUID id, UserUpdateRequest userUpdateRequest){
+        User user = userRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        log.info("Before mapping: {}",user);
+        userMapper.mapUserCreateRequestToUser(userUpdateRequest,user);
+        log.info("After mapping: {}",user);
+        userRepository.save(user);
+        return userMapper.mapUserToUserRespone(user);
     }
 
  @Override
  public UserRespone create(UserCreateRequest userCreateRequest) {
-        User user= new User();
-        user.setUsername(userCreateRequest.username());
-        user.setFullName(userCreateRequest.fullname());
-        user.setPassword(userCreateRequest.password());
+        User user= userMapper.mapUserCreateRequestToUser(userCreateRequest);
         user.setIsActive(true);
 
         User saveUser = userRepository.save(user);
-return  UserRespone.builder()
-        .id(user.getId())
-             .fullname(user.getFullName())
-             .isActive(user.getIsActive())
-             .build() ;
+        log.info("After save user: {}", user.getId());
+
+     return userMapper.mapUserToUserRespone(saveUser);
 
  }
  @Override
     public List<UserRespone> getAll() {
      return  userRepository.findAll()
              .stream()
-             .map(user -> UserRespone.builder()
-                     .id(user.getId())
-                     .fullname(user.getFullName())
-                     .isActive(user.getIsActive())
-                     .build())
+             .map(userMapper::mapUserToUserRespone)
              .toList();
 
  }
