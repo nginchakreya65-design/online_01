@@ -8,9 +8,6 @@ import kh.edu.istad.restfulapi_lesson.dto.UserUpdateRequest;
 import kh.edu.istad.restfulapi_lesson.model.User;
 import org.mapstruct.*;
 
-import java.util.UUID;
-
-
 @Mapper(componentModel = "spring")
 public interface UserMapper {
 
@@ -19,10 +16,13 @@ public interface UserMapper {
     //source =user entity
     //target type =user respone dto as return type
 
+    @Mapping(source = "fullName", target = "fullname")
     UserRespone mapUserToUserRespone(User user);
 
+    @Mapping(source = "fullname", target = "fullName")
     User mapUserCreateRequestToUser(UserCreateRequest userCreateRequest);
 @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(source = "fullname", target = "fullName")
     void mapUserCreateRequestToUser(UserUpdateRequest userUpdateRequest,
                                     @MappingTarget User user);
 }

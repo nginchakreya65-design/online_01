@@ -6,7 +6,8 @@ import java.util.UUID;
 @Builder
 public record UserRespone(
         UUID id,
-        String fullname,
+       String fullname,
+        String username,
         Boolean isActive
 ) {
 

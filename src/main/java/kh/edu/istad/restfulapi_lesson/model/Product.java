@@ -1,5 +1,6 @@
 package kh.edu.istad.restfulapi_lesson.model;
 
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,28 +12,26 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @Entity
-
-@Table (name = "m1_products")
+@Table(name = "m1_products")
 public class Product {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-
-    @Column(nullable = false,length = 30)
+    @Column(nullable = false, length = 30)
     private String code;
 
     @Column(nullable = false, length = 255)
     private String name;
 
-    @Column(nullable = false)
-    public Integer qty;
+    private Integer quantity;
 
     @Column(nullable = false)
-    public BigDecimal price;
+    private BigDecimal price;
 
     @Column(nullable = false)
-    public Boolean isAvailable;
+    private Boolean isAvailable;
 
     @ManyToOne
     private Category category;

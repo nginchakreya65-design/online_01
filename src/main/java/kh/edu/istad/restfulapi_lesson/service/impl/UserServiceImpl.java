@@ -37,6 +37,8 @@ userRepository.delete(user);
     }
 @Override
 public UserRespone updateById(UUID id, UserUpdateRequest userUpdateRequest){
+
+
         User user = userRepository.findById(id)
                 .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
         log.info("Before mapping: {}",user);
@@ -48,7 +50,12 @@ public UserRespone updateById(UUID id, UserUpdateRequest userUpdateRequest){
 
  @Override
  public UserRespone create(UserCreateRequest userCreateRequest) {
-        User user= userMapper.mapUserCreateRequestToUser(userCreateRequest);
+
+     //validate username
+     if(userRepository.existsByUsername(userCreateRequest.username())){
+         throw new ResponseStatusException(HttpStatus.CONFLICT,"Username already exit");
+     }
+     User user= userMapper.mapUserCreateRequestToUser(userCreateRequest);
         user.setIsActive(true);
 
         User saveUser = userRepository.save(user);
